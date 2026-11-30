@@ -231,7 +231,7 @@ const STEP_IC=['check','box','plane','pack','truck'];
 
 /* server calls go to the Google Sheet through the Apps Script JSON API */
 /* Paste your Apps Script Web app URL (ends with /exec) here */
-const API_URL='https://script.google.com/macros/s/AKfycbw7Z6Dr_DZpAYk1mdhJW_SmSslMBLq5DLe4CJCKmW8YDgiGx-l320dm7n41i0HNYqFfeg/exec';
+const API_URL='https://script.google.com/macros/s/AKfycbxcTRggCsvGIqLqFqClMZwU6WSBlxX0HK-dTGpXooVVlHY5-kJr34aP-ohJe-goKlFv/exec';
 const api=(fn,...a)=>fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})}).catch(()=>{throw new Error('NET')}).then(r=>r.text()).then(x=>{let d;try{d=JSON.parse(x)}catch(e){throw new Error('NOTJSON')}if(d&&d.error)throw new Error(d.error);return d?d.ok:null});
 const LS={get(k,d){try{const v=localStorage.getItem('wyjive_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('wyjive_'+k,JSON.stringify(v))}catch(e){}}};
 const SS={get(k){try{return sessionStorage.getItem('wyjive_'+k)}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem('wyjive_'+k):sessionStorage.setItem('wyjive_'+k,v)}catch(e){}}};
